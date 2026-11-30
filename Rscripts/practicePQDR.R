@@ -78,3 +78,13 @@ PD
 visualize(PD) 
 visualize(PD) + 
   shade_p_value(obs_stat = 365.89, direction = "greater")
+
+##############################
+
+gss
+xtabs(~sex + class, data = gss) -> T6
+T6 <- T6[, 1:4]
+T6
+chisq.test(T6, correct = FALSE)
+ggplot(data = gss, aes(x = sex, fill = class)) + 
+  geom_bar(position = "fill")
