@@ -39,7 +39,7 @@ xtabs(~sex + partyid, data = gss)
 xtabs(~sex + partyid, data = gss)[,1:3] -> T2
 T2
 chisq.test(T2, correct = FALSE)
-
+library(tidyverse)
 library(PASWR2)
 TITANIC3 <- TITANIC3 |> 
   mutate(survived = factor(survived, labels = c("Dead", "Alive")))
